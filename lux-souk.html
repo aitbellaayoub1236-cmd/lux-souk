@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lux Souk — متجر الإكسسوارات</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --gold-dim: #8B6914;
+    --black: #0a0a0a;
+    --dark: #111111;
+    --dark2: #1a1a1a;
+    --dark3: #222222;
+    --white: #f5f0e8;
+    --white2: #ede8de;
+    --gray: #888;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Tajawal', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(10,10,10,0.95);
+    border-bottom: 1px solid var(--gold-dim);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 70px;
+    backdrop-filter: blur(10px);
+  }
+
+  .logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--gold);
+    letter-spacing: 4px;
+    text-decoration: none;
+  }
+
+  .logo-text span {
+    color: var(--white);
+    font-weight: 400;
+    font-size: 16px;
+    display: block;
+    letter-spacing: 8px;
+    margin-top: -4px;
+  }
+
+  nav { display: flex; gap: 30px; align-items: center; }
+  nav a {
+    color: var(--white2);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    transition: color 0.3s;
+  }
+  nav a:hover { color: var(--gold); }
+
+  .btn-whatsapp {
+    background: var(--gold);
+    color: var(--black) !important;
+    padding: 10px 22px;
+    border-radius: 2px;
+    font-weight: 700 !important;
+    font-size: 13px !important;
+    letter-spacing: 1px;
+    transition: background 0.3s !important;
+    text-decoration: none;
+  }
+  .btn-whatsapp:hover { background: var(--gold-light) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    padding: 100px 20px 60px;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 40%, rgba(201,168,76,0.08) 0%, transparent 70%),
+      repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 40px,
+        rgba(201,168,76,0.02) 40px,
+        rgba(201,168,76,0.02) 41px
+      );
+  }
+
+  .hero-border {
+    position: absolute;
+    top: 90px; left: 40px; right: 40px; bottom: 40px;
+    border: 1px solid rgba(201,168,76,0.15);
+    pointer-events: none;
+  }
+  .hero-border::before, .hero-border::after {
+    content: '◆';
+    position: absolute;
+    color: var(--gold);
+    font-size: 10px;
+    top: -7px;
+  }
+  .hero-border::before { left: -5px; }
+  .hero-border::after { right: -5px; }
+
+  .hero-content { position: relative; z-index: 2; max-width: 700px; }
+
+  .hero-badge {
+    display: inline-block;
+    border: 1px solid var(--gold-dim);
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 4px;
+    padding: 6px 20px;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 10vw, 90px);
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    letter-spacing: 6px;
+    margin-bottom: 8px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 4vw, 36px);
+    font-weight: 400;
+    color: var(--white);
+    letter-spacing: 14px;
+    margin-bottom: 30px;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+
+  .hero-line {
+    width: 80px;
+    height: 1px;
+    background: var(--gold);
+    margin: 0 auto 30px;
+    animation: fadeUp 0.8s 0.25s ease both;
+  }
+
+  .hero p {
+    font-size: 16px;
+    color: var(--gray);
+    line-height: 1.8;
+    margin-bottom: 40px;
+    animation: fadeUp 0.8s 0.35s ease both;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.45s ease both;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--black);
+    padding: 15px 35px;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.3s;
+    text-transform: uppercase;
+  }
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(201,168,76,0.3);
+  }
+
+  .btn-secondary {
+    border: 1px solid var(--gold-dim);
+    color: var(--gold);
+    padding: 15px 35px;
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.3s;
+    text-transform: uppercase;
+  }
+  .btn-secondary:hover {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.05);
+  }
+
+  /* ── CATEGORIES ── */
+  .categories {
+    padding: 80px 40px;
+    background: var(--dark);
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+
+  .section-line {
+    width: 50px;
+    height: 2px;
+    background: var(--gold);
+    margin: 0 auto;
+  }
+
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .cat-card {
+    background: var(--dark2);
+    border: 1px solid rgba(201,168,76,0.15);
+    padding: 35px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    border-radius: 2px;
+    text-decoration: none;
+  }
+  .cat-card:hover {
+    border-color: var(--gold);
+    background: var(--dark3);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(201,168,76,0.1);
+  }
+
+  .cat-icon {
+    font-size: 36px;
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .cat-name {
+    color: var(--white);
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .cat-count {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+
+  /* ── PRODUCTS ── */
+  .products {
+    padding: 80px 40px;
+    background: var(--black);
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .product-card {
+    background: var(--dark2);
+    border: 1px solid rgba(201,168,76,0.12);
+    border-radius: 2px;
+    overflow: hidden;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .product-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-5px);
+    box-shadow: 0 15px 50px rgba(201,168,76,0.12);
+  }
+
+  .product-img {
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 60px;
+    background: var(--dark3);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .product-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: var(--gold);
+    color: var(--black);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .product-info {
+    padding: 20px;
+  }
+
+  .product-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+
+  .product-desc {
+    font-size: 12px;
+    color: var(--gray);
+    margin-bottom: 14px;
+    line-height: 1.6;
+  }
+
+  .product-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .product-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .product-price span {
+    font-size: 12px;
+    font-family: 'Tajawal', sans-serif;
+    color: var(--gray);
+    font-weight: 400;
+  }
+
+  .btn-order {
+    background: transparent;
+    border: 1px solid var(--gold-dim);
+    color: var(--gold);
+    padding: 8px 18px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: 'Tajawal', sans-serif;
+    border-radius: 2px;
+    text-decoration: none;
+  }
+  .btn-order:hover {
+    background: var(--gold);
+    color: var(--black);
+    border-color: var(--gold);
+  }
+
+  /* ── WHY US ── */
+  .why {
+    padding: 80px 40px;
+    background: var(--dark);
+    border-top: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .why-card {
+    text-align: center;
+    padding: 30px 20px;
+  }
+
+  .why-icon {
+    font-size: 32px;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .why-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+
+  .why-text {
+    font-size: 13px;
+    color: var(--gray);
+    line-height: 1.7;
+  }
+
+  /* ── CONTACT ── */
+  .contact {
+    padding: 80px 40px;
+    background: var(--black);
+    text-align: center;
+  }
+
+  .contact-box {
+    max-width: 500px;
+    margin: 0 auto;
+    background: var(--dark2);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 50px 40px;
+    border-radius: 2px;
+  }
+
+  .contact-box p {
+    color: var(--gray);
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+  }
+
+  .contact-wa {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #25D366;
+    color: white;
+    padding: 16px 35px;
+    border-radius: 2px;
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    transition: all 0.3s;
+    margin-bottom: 16px;
+    width: 100%;
+    justify-content: center;
+  }
+  .contact-wa:hover {
+    background: #1fb855;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(37,211,102,0.3);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    border-top: 1px solid rgba(201,168,76,0.15);
+    padding: 40px;
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--gold);
+    letter-spacing: 5px;
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .footer-line {
+    width: 40px;
+    height: 1px;
+    background: var(--gold-dim);
+    margin: 12px auto;
+  }
+
+  .footer-text {
+    font-size: 12px;
+    color: var(--gray);
+    letter-spacing: 2px;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 768px) {
+    header { padding: 0 20px; }
+    nav { display: none; }
+    .hero { padding: 90px 20px 50px; }
+    .hero-border { left: 15px; right: 15px; top: 80px; bottom: 20px; }
+    .categories, .products, .why, .contact { padding: 60px 20px; }
+    .contact-box { padding: 35px 25px; }
+    footer { padding: 30px 20px; }
+  }
+
+  /* ── WHATSAPP FLOAT ── */
+  .wa-float {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    width: 56px;
+    height: 56px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    text-decoration: none;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+    z-index: 999;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.4); }
+    50%       { box-shadow: 0 4px 30px rgba(37,211,102,0.7); }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a href="#" class="logo-text">LUX<span>SOUK</span></a>
+  <nav>
+    <a href="#products">المنتجات</a>
+    <a href="#categories">الأقسام</a>
+    <a href="#contact">تواصل معنا</a>
+    <a href="https://wa.me/212600000000" class="btn-whatsapp" target="_blank">اطلب الآن</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-border"></div>
+  <div class="hero-content">
+    <div class="hero-badge">✦ متجر إلكتروني مغربي ✦</div>
+    <h1>LUX</h1>
+    <h2>SOUK</h2>
+    <div class="hero-line"></div>
+    <p>اكسسوارات هواتف · إكسسوارات بنات · مصابيح ديكور<br>كراسي · طنجرة هوائية · وأكثر</p>
+    <div class="hero-btns">
+      <a href="#products" class="btn-primary">تصفح المنتجات</a>
+      <a href="#contact" class="btn-secondary">تواصل معنا</a>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories" id="categories">
+  <div class="section-header">
+    <span class="section-label">✦ أقسامنا ✦</span>
+    <div class="section-title">كل ما تحتاج</div>
+    <div class="section-line"></div>
+  </div>
+  <div class="categories-grid">
+    <a href="#products" class="cat-card">
+      <span class="cat-icon">📱</span>
+      <span class="cat-name">اكسسوار هاتف</span>
+      <span class="cat-count">كفرات · شواحن · سماعات</span>
+    </a>
+    <a href="#products" class="cat-card">
+      <span class="cat-icon">💎</span>
+      <span class="cat-name">اكسسوار بنات</span>
+      <span class="cat-count">شعر · مجوهرات · حقائب</span>
+    </a>
+    <a href="#products" class="cat-card">
+      <span class="cat-icon">💡</span>
+      <span class="cat-name">مصابيح ديكور</span>
+      <span class="cat-count">LED · ليد · أجواء</span>
+    </a>
+    <a href="#products" class="cat-card">
+      <span class="cat-icon">🪑</span>
+      <span class="cat-name">كراسي</span>
+      <span class="cat-count">مكتب · استرخاء · ألعاب</span>
+    </a>
+    <a href="#products" class="cat-card">
+      <span class="cat-icon">🍳</span>
+      <span class="cat-name">طنجرة هوائية</span>
+      <span class="cat-count">Air Fryer · مطبخ</span>
+    </a>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="section-header">
+    <span class="section-label">✦ منتجاتنا ✦</span>
+    <div class="section-title">الأكثر مبيعاً</div>
+    <div class="section-line"></div>
+  </div>
+  <div class="products-grid">
+
+    <div class="product-card">
+      <div class="product-img">
+        📱
+        <span class="product-badge">جديد</span>
+      </div>
+      <div class="product-info">
+        <div class="product-name">كفر هاتف فاخر</div>
+        <div class="product-desc">كفر حماية بتصميم أنيق متوفر لجميع الأجهزة</div>
+        <div class="product-footer">
+          <div class="product-price">89 <span>درهم</span></div>
+          <a href="https://wa.me/212600000000?text=بغيت نطلب الكفر الفاخر" class="btn-order" target="_blank">اطلب</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img">
+        💡
+        <span class="product-badge">مميز</span>
+      </div>
+      <div class="product-info">
+        <div class="product-name">مصباح LED ديكور</div>
+        <div class="product-desc">مصباح جوي بألوان متغيرة يضيف أجواء خاصة</div>
+        <div class="product-footer">
+          <div class="product-price">149 <span>درهم</span></div>
+          <a href="https://wa.me/212600000000?text=بغيت نطلب مصباح LED" class="btn-order" target="_blank">اطلب</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img">
+        💎
+        <span class="product-badge">ترند</span>
+      </div>
+      <div class="product-info">
+        <div class="product-name">اكسسوار شعر بنات</div>
+        <div class="product-desc">مجموعة اكسسوار شعر عصرية وأنيقة</div>
+        <div class="product-footer">
+          <div class="product-price">59 <span>درهم</span></div>
+          <a href="https://wa.me/212600000000?text=بغيت نطلب اكسسوار الشعر" class="btn-order" target="_blank">اطلب</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img">
+        🍳
+      </div>
+      <div class="product-info">
+        <div class="product-name">Air Fryer طنجرة هوائية</div>
+        <div class="product-desc">طهي صحي وسريع بدون زيت — عملية 100%</div>
+        <div class="product-footer">
+          <div class="product-price">650 <span>درهم</span></div>
+          <a href="https://wa.me/212600000000?text=بغيت نطلب Air Fryer" class="btn-order" target="_blank">اطلب</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img">
+        🪑
+        <span class="product-badge">جديد</span>
+      </div>
+      <div class="product-info">
+        <div class="product-name">كرسي مريح</div>
+        <div class="product-desc">كرسي مكتب مريح مع دعم للظهر</div>
+        <div class="product-footer">
+          <div class="product-price">490 <span>درهم</span></div>
+          <a href="https://wa.me/212600000000?text=بغيت نطلب الكرسي" class="btn-order" target="_blank">اطلب</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img">
+        🎧
+      </div>
+      <div class="product-info">
+        <div class="product-name">سماعات بلوتوث</div>
+        <div class="product-desc">جودة صوت عالية وبطارية تدوم طويلاً</div>
+        <div class="product-footer">
+          <div class="product-price">199 <span>درهم</span></div>
+          <a href="https://wa.me/212600000000?text=بغيت نطلب السماعات" class="btn-order" target="_blank">اطلب</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why">
+  <div class="section-header">
+    <span class="section-label">✦ لماذا Lux Souk ✦</span>
+    <div class="section-title">ضمانات تسوقك</div>
+    <div class="section-line"></div>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <span class="why-icon">🚚</span>
+      <div class="why-title">توصيل لجميع المدن</div>
+      <div class="why-text">نوصل لجميع مدن المملكة المغربية بسرعة وأمان</div>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">💰</span>
+      <div class="why-title">الدفع عند الاستلام</div>
+      <div class="why-text">Cash on Delivery — تدفع فقط عندما يوصلك المنتج</div>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">✅</span>
+      <div class="why-title">جودة مضمونة</div>
+      <div class="why-text">كل المنتجات مفحوصة قبل الإرسال</div>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">📞</span>
+      <div class="why-title">خدمة عملاء</div>
+      <div class="why-text">نرد عليك مباشرة على واتساب في أسرع وقت</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-header">
+    <span class="section-label">✦ تواصل معنا ✦</span>
+    <div class="section-title">اطلب الآن</div>
+    <div class="section-line"></div>
+  </div>
+  <div class="contact-box">
+    <p>راسلنا على واتساب لأي سؤال أو طلب — نرد عليك بسرعة ونساعدك تختار المنتج المناسب</p>
+    <a href="https://wa.me/212600000000" class="contact-wa" target="_blank">
+      💬 تواصل على واتساب
+    </a>
+    <div style="color: var(--gray); font-size: 12px; letter-spacing: 1px;">متاحون كل يوم من 9 صباحاً إلى 10 مساءً</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">LUX SOUK</span>
+  <div class="footer-line"></div>
+  <div class="footer-text">© 2024 Lux Souk · جميع الحقوق محفوظة · المغرب 🇲🇦</div>
+</footer>
+
+<!-- WHATSAPP FLOAT BUTTON -->
+<a href="https://wa.me/212600000000" class="wa-float" target="_blank" title="تواصل على واتساب">💬</a>
+
+<script>
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
